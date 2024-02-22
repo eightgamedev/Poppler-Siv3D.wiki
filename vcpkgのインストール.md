@@ -20,5 +20,5 @@ bootstrap-vcpkg.bat
 
 4. コマンドプロンプトを管理者権限で起動し以下のコマンドを実行(これによってvcpkgとVisual Studioが統合される)
 ```cmd
-.\vcpkg.exe integrate install
+vcpkg integrate install
 ```
