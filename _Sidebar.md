@@ -1,5 +1,5 @@
 * [[Home]]
   *[[PopplerをOpenSiv3Dに導入する方法]]
     * [[vcpkgのインストール]]
-    * [[Popplerの静的ビルド][]]
+    * [[Popplerの静的ビルド]]
     * [[OpenSiv3DにPopplerをリンク]]
