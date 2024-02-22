@@ -16,23 +16,45 @@ MyProject/
 2. (vcpkgのインストール先)/vcpkg/installed/x64-windows-static/include/poppler/cpp にあるヘッダファイル全てをコピーして、
 MyProject/include/poppler に貼り付ける。
 
-3. (vcpkgのインストール先)/vcpkg/installed/x64-windows-static/lib にある以下のファイルを
-- poppler.lib
-- poppler-cpp.lib
-をコピーし、MyProject/lib/Release に貼り付ける
-
-4. (vcpkgのインストール先)/vcpkg/installed/x64-windows-static/debug/lib にある
+3. (vcpkgのインストール先)/vcpkg/installed/x64-windows-static/debug/lib にある
 - poppler.lib
 - poppler-cpp.lib
 をコピーし、MyProject/lib/Debug に貼り付ける
 
+4. (vcpkgのインストール先)/vcpkg/installed/x64-windows-static/lib にある以下のファイルを
+- poppler.lib
+- poppler-cpp.lib
+をコピーし、MyProject/lib/Release に貼り付ける
+
 5. MyProject.slnをVisualStudioで開き、プロジェクト->プロパティでプロパティを開く。
 
-6. [C/C++]項目の[全ての構成]で[追加のインクルードディレクトリ]に 
+6. [全ての構成]で[C/C++]の[追加のインクルードディレクトリ]にに以下を追加
 ```
 $(ProjectDir)include;
 ```
-を追加
 
+7. [Debug]で[リンカー]の[全般]の[追加のライブラリディレクトリ]に以下を追加
+```
+$(ProjectDir)lib\Debug
+```
 
-7. 
+8. [Release]で[リンカー]の[全般]の[追加のライブラリディレクトリ]に以下を追加
+```
+$(ProjectDir)lib\Release
+```
+
+9. [全ての構成]で[リンカー]の[入力]の[追加の依存ファイル]に以下を追加
+```
+poppler.lib;poppler-cpp.lib;
+```
+
+10. [全ての構成]で[構成プロパティ]の[vcpkg]の以下の項目を設定する。
+ここの設定についてはあまり詳しく理解していないので間違っていれば教えてください。
+
+[Use Vcpkg] はい
+[Use Vcpkg Manifest] いいえ
+[Install Vcpkg Dependencies] はい
+[Use AutoLink] はい
+[App-local deploy DLLs] はい
+[Use built-in app-local deployment] いいえ
+[Use Static Libraries] はい
