@@ -19,11 +19,13 @@ MyProject/include/poppler に貼り付ける。
 3. (vcpkgのインストール先)/vcpkg/installed/x64-windows-static/debug/lib にある
 - poppler.lib
 - poppler-cpp.lib
+
 をコピーし、MyProject/lib/Debug に貼り付ける
 
 4. (vcpkgのインストール先)/vcpkg/installed/x64-windows-static/lib にある以下のファイルを
 - poppler.lib
 - poppler-cpp.lib
+
 をコピーし、MyProject/lib/Release に貼り付ける
 
 5. MyProject.slnをVisualStudioで開き、プロジェクト->プロパティでプロパティを開く。
