@@ -1,20 +1,20 @@
 ここではPopplerのvcpkgを使った静的ビルドの方法を説明します。   
 これによってPopplerをC++で使うためのヘッダファイル、.libファイルを生成することができます。  
-ただし、OpenSiv3Dで使われている
 
 1. vcpkg.exeのあるディレクトリに移動する
 2. vcpkgを使ってpopplerをインストールする
 ```
 vcpkg install poppler:x64-windows-static
 ```
-3. その後OpenSiv3Dにリンクしてビルドしたところ以下のエラーが出たので、次の手順でPopplerではzlibを使わないことにします。
+3. その後OpenSiv3Dにリンクしてビルドしたところ以下のエラーが出たので、次の手順でPopplerではzlibを使わずに再インストールします。
 (OpenSiv3Dのzlibと競合している？要検証)
 ```cpp
 エラー LNK2005 deflate は既に zlibd.lib(zlibd1.dll) で定義されています。
 ```
 
-4. vcpkg\ports\poppler\portfile.cmakeをテキストエディタで編集する。
-以下のzlibに関する行をコメントアウトする。でも本当はこれは不適切な方法かもしれない。
+4. vcpkg\ports\poppler\portfile.cmakeをテキストエディタで編集する。  
+以下のzlibに関する行をコメントアウトする。
+でも本当はこれは不適切な方法かもしれないので正しい方法がありましたら教えてください。
 
 ```cmake:vcpkg\ports\poppler\portfile.cmake
 vcpkg_check_features(OUT_FEATURE_OPTIONS FEATURE_OPTIONS
@@ -37,12 +37,12 @@ vcpkg_check_features(OUT_FEATURE_OPTIONS FEATURE_OPTIONS
 )
 ```
 
-5. vcpkgを使ってpopplerをアンインストールする
+5. vcpkgを使ってpopplerをアンインストールする。
 ```
 vcpkg remove  poppler:x64-windows-static
 ```
 
-6. vcpkgを使ってもう一度popplerをインストールする
+6. vcpkgを使ってもう一度popplerをインストールする。
 (--no-cacheオプションでキャッシュから復元されるのを防ぐ)
 ```
 vcpkg install poppler:x64-windows-static --no-cache
