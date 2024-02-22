@@ -12,7 +12,7 @@ vcpkg install poppler:x64-windows-static
 エラー LNK2005 deflate は既に zlibd.lib(zlibd1.dll) で定義されています。
 ```
 
-4. vcpkg\ports\poppler\portfile.cmakeをテキストエディタで編集する。  
+4. vcpkg/ports/poppler/portfile.cmake をテキストエディタで編集する。  
 以下のzlibに関する行をコメントアウトする。  
 でも本当はこれは不適切な方法かもしれないので正しい方法がありましたら教えてください。
 
