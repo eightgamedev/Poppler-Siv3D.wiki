@@ -3,7 +3,7 @@
 
 1. vcpkg.exeのあるディレクトリに移動する
 2. vcpkgを使ってpopplerをインストールする
-```
+```cmd
 vcpkg install poppler:x64-windows-static
 ```
 3. その後OpenSiv3Dにリンクしてビルドしたところ以下のエラーが出たので、次の手順でPopplerではzlibを使わずに再インストールします。
@@ -38,12 +38,12 @@ vcpkg_check_features(OUT_FEATURE_OPTIONS FEATURE_OPTIONS
 ```
 
 5. vcpkgを使ってpopplerをアンインストールする。
-```
+```cmd
 vcpkg remove  poppler:x64-windows-static
 ```
 
 6. vcpkgを使ってもう一度popplerをインストールする。
 (--no-cacheオプションでキャッシュから復元されるのを防ぐ)
-```
+```cmd
 vcpkg install poppler:x64-windows-static --no-cache
 ```
